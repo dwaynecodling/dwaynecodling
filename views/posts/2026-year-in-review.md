@@ -6,7 +6,7 @@ hero:
     lrg_jpeg: /assets/img/posts/2026-year-in-review/jamaica-family.jpg
     sml_webp: /assets/img/posts/2026-year-in-review/jamaica-family@720w.webp
     lrg_webp: /assets/img/posts/2026-year-in-review/jamaica-family.webp
-    card_webp: /assets/img/posts/2026-year-in-review/jamaica-family-square.webp
+    card_webp: /assets/img/posts/2026-year-in-review/jamaica-family-card.webp
     position: center 40%
 alt: Dwayne Codling taking a selfie in Jamaica, with his family posing behind him
 title: 2026 year in <strong>review</strong>
@@ -36,7 +36,7 @@ In the past I did the school runs, but my wife, Danielle, handled most of the da
 
 With my youngest, I became the main carer for the first time in my life. Walks together. Feeding her. Putting her to sleep. She wanted me, and that's something I'd never experienced before. I got to see all the things I'd missed with my other children, and putting that time in was one of the most rewarding things I've ever done.
 
-![Two of Dwayne's children at the park, one pushing the other on a swing](/assets/img/posts/2026-year-in-review/kids-at-the-park.jpg "At the park")
+![Two of Dwayne's children at the park, one pushing the other on a swing](/assets/img/posts/2026-year-in-review/kids-park.jpg "At the park")
 
 Spending real time with your family shows you how much you miss out on and sacrifice for work. In a job it's easy to become just a number. At home, you're loved unconditionally. Being valued by people who love you like that is the ultimate measure of success.
 
