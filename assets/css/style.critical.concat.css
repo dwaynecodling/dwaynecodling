@@ -260,7 +260,7 @@ figcaption a {
   cursor: pointer;
 }
 
-button:not(.back-to-top):not(.posts-pagination__btn):not(.navigation__menu-toggle):not(.contact-form__button) {
+button:not(.back-to-top):not(.posts-pagination__btn):not(.navigation__menu-toggle):not(.contact-form__button):not(.photo-viewer__close):not(.photo-viewer__nav) {
   display: inline-block;
   color: #fff;
   font-size: 1.4rem;
@@ -271,15 +271,15 @@ button:not(.back-to-top):not(.posts-pagination__btn):not(.navigation__menu-toggl
   transition: 0.2s background-color;
 }
 @media screen and (min-width: 40em) {
-  button:not(.back-to-top):not(.posts-pagination__btn):not(.navigation__menu-toggle):not(.contact-form__button) {
+  button:not(.back-to-top):not(.posts-pagination__btn):not(.navigation__menu-toggle):not(.contact-form__button):not(.photo-viewer__close):not(.photo-viewer__nav) {
     font-size: 1.6rem;
     padding: 2rem 3.2rem;
   }
 }
-button:not(.back-to-top):not(.posts-pagination__btn):not(.navigation__menu-toggle):not(.contact-form__button):hover {
+button:not(.back-to-top):not(.posts-pagination__btn):not(.navigation__menu-toggle):not(.contact-form__button):not(.photo-viewer__close):not(.photo-viewer__nav):hover {
   background-color: rgb(193.7166666667, 127.8333333333, 54.0833333333);
 }
-button:not(.back-to-top):not(.posts-pagination__btn):not(.navigation__menu-toggle):not(.contact-form__button):focus-visible {
+button:not(.back-to-top):not(.posts-pagination__btn):not(.navigation__menu-toggle):not(.contact-form__button):not(.photo-viewer__close):not(.photo-viewer__nav):focus-visible {
   outline: 2px solid #c8853a;
   outline-offset: 2px;
 }

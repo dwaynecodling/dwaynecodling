@@ -347,6 +347,23 @@
                 <%- currentArticle.content %>
             </div>
 
+            <!-- Read next: one clear next step for readers who finish the post -->
+            <% if (readNextArticle) { const rn = readNextArticle.data, rnCard = rn.hero.card_webp || rn.hero.lrg_webp; %>
+            <a class="read-next" href="/post/<%= rn.slug %>">
+                <picture class="read-next__img">
+                    <source type="image/avif" srcset="<%= rnCard.replace(/\.webp$/, '.avif') %>">
+                    <source type="image/webp" srcset="<%= rnCard %>">
+                    <img src="<%= rn.hero.sml_jpeg || rn.hero.main %>" width="720" height="720" alt="<%= rn.alt %>" loading="lazy">
+                </picture>
+                <span class="read-next__body">
+                    <span class="read-next__label">Read next</span>
+                    <span class="read-next__title"><%- rn.title %></span>
+                    <span class="read-next__text"><%= rn.excerpt %></span>
+                    <span class="read-next__cta">Read the story <span aria-hidden="true">&rarr;</span></span>
+                </span>
+            </a>
+            <% } %>
+
             <!-- Share -->
             <div class="post-share" style="max-width:72rem; margin:5rem auto 0;">
                 <button class="post-share__link" onclick="sharePost(this)">Share this post</button>
@@ -419,6 +436,113 @@
     btn.addEventListener('click', function () {
         window.scrollTo({ top: 0, behavior: 'smooth' });
         this.blur();
+    });
+}());
+</script>
+<dialog class="photo-viewer" id="photo-viewer" aria-label="Photo gallery">
+    <button type="button" class="photo-viewer__close" aria-label="Close gallery">&times;</button>
+    <button type="button" class="photo-viewer__nav photo-viewer__nav--prev" aria-label="Previous photo">&#8249;</button>
+    <figure class="photo-viewer__figure">
+        <img class="photo-viewer__img" alt="">
+        <figcaption class="photo-viewer__caption">
+            <span class="photo-viewer__count" aria-live="polite"></span>
+            <span class="photo-viewer__text"></span>
+        </figcaption>
+    </figure>
+    <button type="button" class="photo-viewer__nav photo-viewer__nav--next" aria-label="Next photo">&#8250;</button>
+</dialog>
+<script>
+// Tap a photo in a post to open a gallery of every photo in the post.
+// Next/previous by buttons, arrow keys or swipe; close by the x, Esc or tapping the background.
+(function () {
+    var viewer = document.getElementById('photo-viewer');
+    if (!viewer || typeof viewer.showModal !== 'function') return;
+    var photos = Array.prototype.slice.call(document.querySelectorAll('.post-template__content picture img'));
+    if (!photos.length) return;
+
+    var big = viewer.querySelector('.photo-viewer__img');
+    var count = viewer.querySelector('.photo-viewer__count');
+    var text = viewer.querySelector('.photo-viewer__text');
+    var prev = viewer.querySelector('.photo-viewer__nav--prev');
+    var next = viewer.querySelector('.photo-viewer__nav--next');
+    var current = 0;
+
+    if (photos.length < 2) viewer.classList.add('photo-viewer--single');
+
+    function largest(img) {
+        var source = img.parentNode && img.parentNode.querySelector('source[type="image/webp"]');
+        if (source) {
+            var parts = source.getAttribute('srcset').split(',');
+            return parts[parts.length - 1].trim().split(' ')[0];
+        }
+        return img.getAttribute('src');
+    }
+
+    function caption(img) {
+        var pic = img.closest('picture');
+        var el = pic && pic.nextElementSibling;
+        return el && el.classList.contains('post-template__caption') ? el.textContent : '';
+    }
+
+    function show(i) {
+        current = (i + photos.length) % photos.length;
+        var img = photos[current];
+        big.src = largest(img);
+        big.alt = img.alt;
+        count.textContent = (current + 1) + ' / ' + photos.length;
+        text.textContent = caption(img);
+        // Warm the next photo so moving on feels instant
+        if (photos.length > 1) new Image().src = largest(photos[(current + 1) % photos.length]);
+    }
+
+    function open(i) {
+        show(i);
+        document.documentElement.classList.add('photo-viewer-open');
+        viewer.showModal();
+    }
+
+    viewer.addEventListener('close', function () {
+        document.documentElement.classList.remove('photo-viewer-open');
+        big.removeAttribute('src');
+        // Return to the last photo viewed, so the reader picks up where they are
+        photos[current].focus();
+    });
+
+    viewer.querySelector('.photo-viewer__close').addEventListener('click', function () { viewer.close(); });
+    prev.addEventListener('click', function () { show(current - 1); });
+    next.addEventListener('click', function () { show(current + 1); });
+
+    // Tapping the dark background closes; tapping the photo, caption or buttons does not
+    viewer.addEventListener('click', function (e) {
+        if (e.target === viewer || e.target.classList.contains('photo-viewer__figure')) viewer.close();
+    });
+
+    viewer.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowLeft') { e.preventDefault(); show(current - 1); }
+        if (e.key === 'ArrowRight') { e.preventDefault(); show(current + 1); }
+    });
+
+    var startX = null, startY = null;
+    viewer.addEventListener('touchstart', function (e) {
+        startX = e.touches[0].clientX; startY = e.touches[0].clientY;
+    }, { passive: true });
+    viewer.addEventListener('touchend', function (e) {
+        if (startX === null) return;
+        var dx = e.changedTouches[0].clientX - startX;
+        var dy = e.changedTouches[0].clientY - startY;
+        if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) show(current + (dx < 0 ? 1 : -1));
+        startX = null;
+    }, { passive: true });
+
+    photos.forEach(function (img, i) {
+        img.classList.add('post-template__zoomable');
+        img.setAttribute('tabindex', '0');
+        img.setAttribute('role', 'button');
+        img.setAttribute('aria-label', 'Open photo gallery: ' + img.alt);
+        img.addEventListener('click', function () { open(i); });
+        img.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(i); }
+        });
     });
 }());
 </script>

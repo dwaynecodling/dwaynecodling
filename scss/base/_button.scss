@@ -37,7 +37,7 @@
     }
 }
 
-button:not(.back-to-top):not(.posts-pagination__btn):not(.navigation__menu-toggle):not(.contact-form__button) {
+button:not(.back-to-top):not(.posts-pagination__btn):not(.navigation__menu-toggle):not(.contact-form__button):not(.photo-viewer__close):not(.photo-viewer__nav) {
         display: inline-block;
         color: #fff;
         font-size: 1.4rem;

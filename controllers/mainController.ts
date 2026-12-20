@@ -96,7 +96,9 @@ home.get("/post/:slug", async function (req, res) {
     const category = article.data.category;
     const others = allPosts.filter(p => p.data.slug !== slug);
     const sameCategory = category ? others.filter(p => p.data.category === category) : [];
-    let otherArticles = [...sameCategory, ...others.filter(p => !sameCategory.includes(p))].slice(0, 3);
+    // Read next: the post named in read_next frontmatter, else the newest in the same category, else the newest post
+    const readNextArticle = (article.data.read_next && others.find(p => p.data.slug === article.data.read_next)) || sameCategory[0] || others[0] || null;
+    let otherArticles = [...sameCategory, ...others.filter(p => !sameCategory.includes(p))].filter(p => p !== readNextArticle).slice(0, 3);
     const headings: { [key: string]: string } = {
         leadership: "<strong>More</strong> on leadership",
         fitness: "<strong>More</strong> on fitness",
@@ -110,6 +112,7 @@ home.get("/post/:slug", async function (req, res) {
         otherArticles: otherArticles,
         olderArticle: olderArticle,
         newerArticle: newerArticle,
+        readNextArticle: readNextArticle,
         relatedHeading: relatedHeading,
         relatedLink: relatedLink
     });

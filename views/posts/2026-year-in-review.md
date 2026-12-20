@@ -14,6 +14,7 @@ date: 19 December 2026
 excerpt: "I started 2026 unemployed. I'm ending it with the strongest year of my life."
 published: true
 category: personal
+read_next: nottingham-strong
 ---
 
 I started 2026 unemployed. I'm ending it with the strongest year of my life.
