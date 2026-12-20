@@ -24,8 +24,38 @@ footer {
     grid-template-columns: 1fr 1fr;
     gap: $spacing-xl $spacing-xl;
     padding: $spacing-2xl ($spacing-sm * 2) $spacing-xl;
-    background-color: $color-forest-card;
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    // A soft amber glow along the top edge, fading into the panel
+    background:
+        radial-gradient(ellipse 70% 55% at 50% 0%, rgba(200, 133, 58, 0.22), transparent 70%),
+        linear-gradient(180deg, rgba(200, 133, 58, 0.05), transparent 40%),
+        $color-forest-card;
+    border-top: 1px solid rgba(200, 133, 58, 0.35);
     border-radius: 1.6rem 1.6rem 0 0;
+
+    // Large, very faint initials as a watermark in the bottom corner
+    &::after {
+        content: "dc";
+        position: absolute;
+        right: -1rem;
+        bottom: -6rem;
+        z-index: -1;
+        font-family: 'Playfair Display', Georgia, serif;
+        font-weight: 900;
+        font-size: 28rem;
+        line-height: 1;
+        letter-spacing: -0.04em;
+        color: rgba(200, 133, 58, 0.05);
+        pointer-events: none;
+        user-select: none;
+
+        @media screen and (min-width: map.get($breakpoints, 'breakpoint-4')) {
+            font-size: 40rem;
+            bottom: -9rem;
+        }
+    }
 
     @media screen and (min-width: map.get($breakpoints, 'breakpoint-4')) {
         // brand takes the free space; the two link columns sit together on the right
@@ -125,8 +155,12 @@ footer {
     margin: 0;
     font-family: 'Playfair Display', Georgia, serif;
     font-style: italic;
-    font-size: 1.5rem;
+    font-size: 2rem;
     color: $color-amber;
+
+    @media screen and (min-width: map.get($breakpoints, 'breakpoint-4')) {
+        font-size: 2.4rem;
+    }
 }
 
 .footer__bio {
