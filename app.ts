@@ -52,8 +52,6 @@ try {
     app.locals.criticalCss = "/* CSS failed to load */";
 }
 
-app.use(Middleware.Compression);
-app.use(Middleware.FormUploadHandler);
 
 // Newest post for the footer on every page
 app.use(async function (req, res, next) {

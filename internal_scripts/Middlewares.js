@@ -1,6 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.Middleware = void 0;
+const JSONResponse_1 = require("./JSONResponse");
 var Middleware;
 (function (Middleware) {
     const path = require("path");
@@ -15,39 +16,19 @@ var Middleware;
         res.render('pages/internal_error', { title: '500: Internal Server error', error: error });
     }
     Middleware.InternalErrorHandler = InternalErrorHandler;
-    function Compression(req, res, next) {
-        const compression = require('compression');
-        return compression({
-            filter: (req, res) => {
-                let p = req.url;
-                if (p.indexOf("?") > -1)
-                    p = p.split("?")[0];
-                if (req.headers['x-no-compression'] || p.endsWith(".js") === false) {
-                    return false;
-                }
-                return compression.filter(req, res);
+    function FormFieldsHandler(req, res, next) {
+        const multer = require("multer");
+        const fieldsOnly = multer({
+            limits: { files: 0, fields: 10, fieldSize: 20000 }
+        }).none();
+        fieldsOnly(req, res, function (err) {
+            if (err) {
+                return res.status(400).json((0, JSONResponse_1.JSONResponse)(false, "Form not accepted", "The form could not be read"));
             }
-        })(req, res, next);
-    }
-    Middleware.Compression = Compression;
-    function FormUploadHandler(req, res, next) {
-        let multer = require("multer");
-        let accept = multer({
-            limits: {
-                fileSize: 10000000
-            },
-            storage: multer.diskStorage({
-                destination: path.resolve(__dirname, "../assets/uploads"),
-                filename: function (req, file, cb) {
-                    cb(null, `${Date.now()}-${file.originalname}`);
-                }
-            })
-        }).any();
-        accept(req, res, function () {
             next();
         });
     }
-    Middleware.FormUploadHandler = FormUploadHandler;
+    Middleware.FormFieldsHandler = FormFieldsHandler;
     function CheckForImageRequest(options) {
         let normalizePath = (urlPath) => {
             var _a, _b, _c, _d, _e;

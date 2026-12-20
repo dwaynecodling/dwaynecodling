@@ -36,7 +36,6 @@
   "dependencies": {
     "autoprefixer": "^10.5.0",
     "canvas": "^3.2.3",
-    "compression": "^1.7.4",
     "ejs": "^3.1.10",
     "express": "^4.22.3",
     "gray-matter": "^4.0.2",

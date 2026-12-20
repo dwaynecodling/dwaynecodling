@@ -4,6 +4,7 @@ const PostRepository_1 = require("../repository/PostRepository");
 const JSONResponse_1 = require("../internal_scripts/JSONResponse");
 const convinienceHelper_1 = require("../internal_scripts/convinienceHelper");
 const Mailer_1 = require("../internal_scripts/Mailer");
+const Middlewares_1 = require("../internal_scripts/Middlewares");
 const home = require('express').Router();
 home.get("/", async function (req, res) {
     let otherArticles = await PostRepository_1.PostRepository.getRecentPosts(3);
@@ -118,7 +119,7 @@ home.get("/post/:slug", async function (req, res) {
         relatedLink: relatedLink
     });
 });
-home.post("/form/contact", async function (req, res) {
+home.post("/form/contact", Middlewares_1.Middleware.FormFieldsHandler, async function (req, res) {
     let superAgent = require("superagent");
     let { token, name, action, message, email } = req.body;
     if (!(0, convinienceHelper_1.isEmailFormatValid)(email)) {

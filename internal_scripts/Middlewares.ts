@@ -1,4 +1,5 @@
 import {url} from "inspector";
+import {JSONResponse} from "./JSONResponse";
 
 export namespace Middleware{
 
@@ -22,51 +23,18 @@ export namespace Middleware{
     }
 
     /**
-     * Handles compression
+     * Reads the contact form's text fields (sent as multipart form data).
+     * Files are refused, so nothing can be uploaded to the server.
      */
-    export function Compression(req, res, next){
-        const compression = require('compression');
-        return compression({
-            filter: (req, res)=> {
-                let p = req.url;
-
-                if (p.indexOf("?") > -1) p = p.split("?")[0];
-
-                if (req.headers['x-no-compression'] || p.endsWith(".js") === false) {
-                    // don't compress responses with this request header
-                    // don't compress files that are not js
-                    return false
-                }
-
-                // fallback to standard filter function
-                return compression.filter(req, res)
+    export function FormFieldsHandler(req, res, next){
+        const multer = require("multer");
+        const fieldsOnly = multer({
+            limits: { files: 0, fields: 10, fieldSize: 20_000 }
+        }).none();
+        fieldsOnly(req, res, function(err){
+            if (err) {
+                return res.status(400).json(JSONResponse(false, "Form not accepted", "The form could not be read"));
             }
-        })(req, res, next);
-    }
-
-    export function FormUploadHandler(req, res, next){
-        let multer = require("multer");
-        let accept = multer({
-            limits: {
-                fileSize: 10_000_000
-            },
-            storage : multer.diskStorage({
-                destination: path.resolve(__dirname, "../assets/uploads"),
-                filename: function (req, file, cb) {
-                    cb(null, `${Date.now()}-${file.originalname}`);
-                }
-            })
-        }).any();
-        accept(req, res, function(){
-            // req.files will contain the files that have been uploaded, in the following format
-            // file {
-            //   originalname : string;
-            //   encoding : string;
-            //   mimetype : string;
-            //   size : string; // in bytes
-            //   path : string; // destination path
-            //   buffer : Buffer;
-            // }
             next();
         });
     }

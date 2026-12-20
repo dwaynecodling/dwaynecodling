@@ -42,8 +42,6 @@ catch {
     app.locals.cssVersionNonCritical = Date.now().toString(36);
     app.locals.criticalCss = "/* CSS failed to load */";
 }
-app.use(Middlewares_1.Middleware.Compression);
-app.use(Middlewares_1.Middleware.FormUploadHandler);
 app.use(async function (req, res, next) {
     try {
         res.locals.footerLatest = (await PostRepository_1.PostRepository.getRecentPosts(1))[0] || null;

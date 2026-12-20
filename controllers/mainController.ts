@@ -2,6 +2,7 @@ import {PostRepository} from "../repository/PostRepository";
 import {JSONResponse} from "../internal_scripts/JSONResponse";
 import {isEmailFormatValid} from "../internal_scripts/convinienceHelper";
 import {Mailer} from "../internal_scripts/Mailer";
+import {Middleware} from "../internal_scripts/Middlewares";
 const home = require('express').Router();
 home.get("/", async function (req, res) {
     let otherArticles = await PostRepository.getRecentPosts(3);
@@ -118,7 +119,7 @@ home.get("/post/:slug", async function (req, res) {
     });
 });
 // handles incoming contact form submission
-home.post("/form/contact", async function (req, res) {
+home.post("/form/contact", Middleware.FormFieldsHandler, async function (req, res) {
     let superAgent = require("superagent");
     let {token, name, action, message, email} = req.body;
     // check email is formatted well
