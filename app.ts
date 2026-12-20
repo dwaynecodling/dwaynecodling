@@ -22,6 +22,8 @@ app.use(helmet({
     },
   },
   permissionsPolicy: false,
+  // Other sites see only dwaynecodling.com, never the full page address
+  referrerPolicy: { policy: 'strict-origin-when-cross-origin' },
 }));
 
 app.use(express.json());                                    // to support JSON-encoded bodies

@@ -21,6 +21,7 @@ app.use(helmet({
         },
     },
     permissionsPolicy: false,
+    referrerPolicy: { policy: 'strict-origin-when-cross-origin' },
 }));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
