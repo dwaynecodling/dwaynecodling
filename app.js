@@ -25,6 +25,7 @@ app.use(helmet({
 }));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+express.static.mime.define({ 'image/avif': ['avif'] });
 app.use('/assets', express.static(__dirname + "/assets", { maxAge: '1y' }));
 const fs = require("fs");
 const path = require("path");

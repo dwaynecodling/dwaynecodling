@@ -28,6 +28,8 @@ app.use(helmet({
 
 app.use(express.json());                                    // to support JSON-encoded bodies
 app.use(express.urlencoded({ extended: true }));    // to support URL-encoded bodies
+// Express's file-type list predates AVIF; without this, .avif images are sent as "unknown file"
+express.static.mime.define({ 'image/avif': ['avif'] });
 app.use('/assets', express.static(__dirname + "/assets", { maxAge: '1y' }));    // makes assets folder directly accessible
 
 // Compute CSS versions and load critical CSS for inlining
