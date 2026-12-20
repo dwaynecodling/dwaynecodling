@@ -1,6 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.JSONResponse = exports.JSONResp = void 0;
+exports.JSONResp = void 0;
+exports.JSONResponse = JSONResponse;
 class JSONResp {
     constructor(success, title, messageOrData, data) {
         this._data = {};
@@ -33,5 +34,4 @@ exports.JSONResp = JSONResp;
 function JSONResponse(success, title, messageOrData, data) {
     return (new JSONResp(success, title, messageOrData, data)).object;
 }
-exports.JSONResponse = JSONResponse;
 //# sourceMappingURL=JSONResponse.js.map

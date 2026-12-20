@@ -42,8 +42,8 @@ var PostRepository;
         readCache['allPostsStructures'] = results;
         if (sortByDate === true) {
             results = results.sort(function (a, b) {
-                let dateA = convinienceHelper_1.dateParse(a.data.date, "DD MMMM YYYY", true);
-                let dateB = convinienceHelper_1.dateParse(b.data.date, "DD MMMM YYYY", true);
+                let dateA = (0, convinienceHelper_1.dateParse)(a.data.date, "DD MMMM YYYY", true);
+                let dateB = (0, convinienceHelper_1.dateParse)(b.data.date, "DD MMMM YYYY", true);
                 return dateB.getTime() - dateA.getTime();
             });
         }
@@ -75,7 +75,7 @@ var PostRepository;
             let rawTitle = structure.data.title;
             let cleanedTitle = rawTitle === null || rawTitle === void 0 ? void 0 : rawTitle.replace(/<[^>]+>/gm, '').replace(/([\r\n]+ +)+/gm, '');
             structure.data = Object.assign(structure.data, {
-                readTime: convinienceHelper_1.getReadTime(transformedContent.replace(/<[^>]+>/gm, ' '), {
+                readTime: (0, convinienceHelper_1.getReadTime)(transformedContent.replace(/<[^>]+>/gm, ' '), {
                     secondPlural: "sec",
                     secondSingular: "sec",
                     minutePlural: "min",
@@ -93,5 +93,5 @@ var PostRepository;
         return null;
     }
     PostRepository.getPostFileContentStructure = getPostFileContentStructure;
-})(PostRepository = exports.PostRepository || (exports.PostRepository = {}));
+})(PostRepository || (exports.PostRepository = PostRepository = {}));
 //# sourceMappingURL=PostRepository.js.map

@@ -3,7 +3,7 @@ import MarkdownIt from "markdown-it";
 export class MarkdownTool {
 
     private mdLib = require("markdown-it");
-    private md: MarkdownIt;
+    private md: MarkdownIt.MarkdownIt;
     private plugins = {
         emoji : require('markdown-it-emoji').full,
         abbreviation : require('markdown-it-abbr'),

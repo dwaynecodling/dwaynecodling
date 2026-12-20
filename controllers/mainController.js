@@ -121,12 +121,12 @@ home.get("/post/:slug", async function (req, res) {
 home.post("/form/contact", async function (req, res) {
     let superAgent = require("superagent");
     let { token, name, action, message, email } = req.body;
-    if (!convinienceHelper_1.isEmailFormatValid(email)) {
-        res.json(JSONResponse_1.JSONResponse(false, "Email address invalid", `The email address you entered (${email}) is not valid`, { email }));
+    if (!(0, convinienceHelper_1.isEmailFormatValid)(email)) {
+        res.json((0, JSONResponse_1.JSONResponse)(false, "Email address invalid", `The email address you entered (${email}) is not valid`, { email }));
         return;
     }
     if (name.trim() === "" || message.trim() === "") {
-        res.json(JSONResponse_1.JSONResponse(false, "Name and Message must not be empty", `Please make sure the "name" and "message" boxes are filled in`, { name, message }));
+        res.json((0, JSONResponse_1.JSONResponse)(false, "Name and Message must not be empty", `Please make sure the "name" and "message" boxes are filled in`, { name, message }));
         return;
     }
     const projectId = "api-project-1054268185651";
@@ -161,16 +161,16 @@ home.post("/form/contact", async function (req, res) {
                         ${he.encode(message)}`
                     }
                 });
-                res.json(JSONResponse_1.JSONResponse(true, "Message Sent", "Message has been sent"));
+                res.json((0, JSONResponse_1.JSONResponse)(true, "Message Sent", "Message has been sent"));
             }
             catch (e) {
                 console.error("Mail send failed:", e);
-                res.json(JSONResponse_1.JSONResponse(false, "Failed", "Message not sent (mail error)"));
+                res.json((0, JSONResponse_1.JSONResponse)(false, "Failed", "Message not sent (mail error)"));
             }
         }
         else {
             console.error("reCAPTCHA failed:", response);
-            res.json(JSONResponse_1.JSONResponse(false, "Failed", "Message not sent (reCaptcha fail)"));
+            res.json((0, JSONResponse_1.JSONResponse)(false, "Failed", "Message not sent (reCaptcha fail)"));
         }
     });
 });

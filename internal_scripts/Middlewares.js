@@ -115,5 +115,5 @@ var Middleware;
         };
     }
     Middleware.CheckForImageRequest = CheckForImageRequest;
-})(Middleware = exports.Middleware || (exports.Middleware = {}));
+})(Middleware || (exports.Middleware = Middleware = {}));
 //# sourceMappingURL=Middlewares.js.map

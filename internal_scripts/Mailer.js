@@ -21,5 +21,5 @@ var Mailer;
         return data;
     }
     Mailer.sendMail = sendMail;
-})(Mailer = exports.Mailer || (exports.Mailer = {}));
+})(Mailer || (exports.Mailer = Mailer = {}));
 //# sourceMappingURL=Mailer.js.map

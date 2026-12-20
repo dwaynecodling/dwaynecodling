@@ -48,7 +48,7 @@ async function imageFromSource(filePath) {
     });
 }
 function getFinalSize(inputSize, requestedSize) {
-    if (!convinienceHelper_1.isNullOrUndefined(requestedSize.scale)) {
+    if (!(0, convinienceHelper_1.isNullOrUndefined)(requestedSize.scale)) {
         if (requestedSize.scale === "1x")
             return {
                 width: inputSize.width / 2,
@@ -57,14 +57,14 @@ function getFinalSize(inputSize, requestedSize) {
         return inputSize;
     }
     else {
-        if (!convinienceHelper_1.isNullOrUndefined(requestedSize.width)) {
+        if (!(0, convinienceHelper_1.isNullOrUndefined)(requestedSize.width)) {
             let ratio = inputSize.height / inputSize.width;
             return {
                 width: requestedSize.width,
                 height: requestedSize.width * ratio
             };
         }
-        else if (!convinienceHelper_1.isNullOrUndefined(requestedSize.height)) {
+        else if (!(0, convinienceHelper_1.isNullOrUndefined)(requestedSize.height)) {
             let ratio = inputSize.width / inputSize.height;
             return {
                 width: requestedSize.height * ratio,
@@ -88,7 +88,7 @@ module.exports = {
                     height: options.newHeight,
                     scale: options.scale
                 });
-                let oCanvas = canvas_1.createCanvas(finalSize.width, finalSize.height);
+                let oCanvas = (0, canvas_1.createCanvas)(finalSize.width, finalSize.height);
                 let oCtx = oCanvas.getContext('2d');
                 oCtx.drawImage(img, 0, 0, img.width, img.height, 0, 0, oCanvas.width, oCanvas.height);
                 if (options.outputFileType === "jpeg" || options.outputFileType === "jpg") {

@@ -1,35 +1,36 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.dateParse = exports.getReadTime = exports.isVoid = exports.isEmptyOrUndefined = exports.isNullOrUndefined = exports.isNonValue = exports.isEmailFormatValid = void 0;
+exports.isEmailFormatValid = isEmailFormatValid;
+exports.isNonValue = isNonValue;
+exports.isNullOrUndefined = isNullOrUndefined;
+exports.isEmptyOrUndefined = isEmptyOrUndefined;
+exports.isVoid = isVoid;
+exports.getReadTime = getReadTime;
+exports.dateParse = dateParse;
 function isEmailFormatValid(email) {
     let emailRegexPattern = /[a-zA-Z0-9-_]+(?:[.a-zA-Z0-9-_]*[a-zA-Z0-9-_]+)*@[a-zA-Z0-9-_]+(?:\.[a-zA-Z0-9-_]+)*/gm;
     return emailRegexPattern.test(email.trim());
 }
-exports.isEmailFormatValid = isEmailFormatValid;
 function isNonValue(value) {
     if (isNullOrUndefined(value))
         return true;
     return value === false;
 }
-exports.isNonValue = isNonValue;
 function isNullOrUndefined(value) {
     if (value === void 0)
         return true;
     return value === null;
 }
-exports.isNullOrUndefined = isNullOrUndefined;
 function isEmptyOrUndefined(value) {
     if ((typeof value === "string" || value instanceof String) && value.trim() === "")
         return true;
     return isNullOrUndefined(value);
 }
-exports.isEmptyOrUndefined = isEmptyOrUndefined;
 function isVoid(value) {
     if (value === void 0)
         return true;
     return value === null;
 }
-exports.isVoid = isVoid;
 function getReadTime(content, unitDefinition = {
     secondSingular: "secs",
     secondPlural: "sec",
@@ -47,7 +48,6 @@ function getReadTime(content, unitDefinition = {
     else
         return `${readTime * 60} ${unitDefinition.secondPlural}`;
 }
-exports.getReadTime = getReadTime;
 function dateParse(dateString, format = "DD MM YYYY", failQuietly = false) {
     let formatParts = format.split(/[^A-Za-z]+/gm);
     let dateStringParts = dateString.split(/[^A-Za-z0-9]+/gm);
@@ -99,5 +99,4 @@ function dateParse(dateString, format = "DD MM YYYY", failQuietly = false) {
     }
     return new Date(dateStructure.year, dateStructure.month, dateStructure.day, dateStructure.hour, dateStructure.minutes, dateStructure.seconds);
 }
-exports.dateParse = dateParse;
 //# sourceMappingURL=convinienceHelper.js.map

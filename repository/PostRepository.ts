@@ -28,6 +28,8 @@ export namespace PostRepository{
             category?: string;
             readTime?: string;
             published?: boolean;
+            titleText?: string;   // title with the HTML removed, set when the post is read
+            read_next?: string;   // slug of the post to suggest after this one
         }
     }
 

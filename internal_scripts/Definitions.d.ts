@@ -104,8 +104,6 @@ interface IRequiredInputValidator{
     errorStatusCode?: number;
 }
 
-type ErrorCallback<E = Error> = (err:E)=>void;
-
 type ObjectProperties<O> = { [K in keyof O]?: O[K] };
 
 type JSONObject = { [keyName:string]:any };
