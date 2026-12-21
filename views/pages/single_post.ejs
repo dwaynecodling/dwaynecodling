@@ -242,9 +242,11 @@
             width: 6rem;
             height: 6rem;
             border-radius: 50%;
-            background-color: rgba(13,26,16,0.85);
+            /* see-through, so the text underneath stays readable */
+            background-color: rgba(13,26,16,0.2);
             color: #f4ede0;
-            border: .2rem solid rgba(244,237,224,0.4);
+            border: .2rem solid rgba(244,237,224,0.55);
+            filter: drop-shadow(0 1px 2px rgba(0,0,0,0.6));
             padding: 0;
             cursor: pointer;
             display: flex;
@@ -281,7 +283,7 @@
         }
 
         .back-to-top:active {
-            background-color: rgba(13,26,16,0.85);
+            background-color: rgba(13,26,16,0.2);
             border-color: rgba(244,237,224,0.4);
         }
 
@@ -353,7 +355,7 @@
                 <picture class="read-next__img">
                     <source type="image/avif" srcset="<%= rnCard.replace(/\.webp$/, '.avif') %>">
                     <source type="image/webp" srcset="<%= rnCard %>">
-                    <img src="<%= rn.hero.sml_jpeg || rn.hero.main %>" width="720" height="720" alt="<%= rn.alt %>" loading="lazy">
+                    <img src="<%= rn.hero.sml_jpeg || rn.hero.main %>" width="720" height="720" alt="<%= rn.alt %>" loading="lazy" style="object-position: center top;">
                 </picture>
                 <span class="read-next__body">
                     <span class="read-next__label">Read next</span>
