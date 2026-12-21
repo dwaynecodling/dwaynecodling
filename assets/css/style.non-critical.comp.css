@@ -397,6 +397,15 @@ footer {
   }
 }
 
+.footer__latest-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
 .footer__latest-link {
   display: flex;
   flex-direction: column;
@@ -416,11 +425,9 @@ footer {
 }
 
 .footer__latest-title {
-  font-family: "Playfair Display", Georgia, serif;
-  font-variant-numeric: lining-nums;
-  font-size: 1.8rem;
+  font-size: 1.5rem;
   font-weight: 700;
-  line-height: 1.3;
+  line-height: 1.35;
   color: #f4ede0;
   transition: color 0.2s;
 }

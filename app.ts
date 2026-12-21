@@ -57,8 +57,8 @@ try {
 
 // Newest post for the footer on every page
 app.use(async function (req, res, next) {
-    try { res.locals.footerLatest = (await PostRepository.getRecentPosts(1))[0] || null; }
-    catch { res.locals.footerLatest = null; }
+    try { res.locals.footerLatest = await PostRepository.getRecentPosts(3); }
+    catch { res.locals.footerLatest = []; }
     next();
 });
 

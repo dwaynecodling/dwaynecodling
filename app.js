@@ -45,10 +45,10 @@ catch {
 }
 app.use(async function (req, res, next) {
     try {
-        res.locals.footerLatest = (await PostRepository_1.PostRepository.getRecentPosts(1))[0] || null;
+        res.locals.footerLatest = await PostRepository_1.PostRepository.getRecentPosts(3);
     }
     catch {
-        res.locals.footerLatest = null;
+        res.locals.footerLatest = [];
     }
     next();
 });

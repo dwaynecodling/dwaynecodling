@@ -7,13 +7,19 @@
                 <p class="footer__tagline">Building teams that last.</p>
                 <p class="footer__bio">Head of Development at Foundation Commerce.<br> Born in Jamaica <span role="img" aria-label="Jamaican flag">🇯🇲</span>, based in Nottingham, UK <span role="img" aria-label="UK flag">🇬🇧</span>.</p>
             </div>
-            <% if (locals.footerLatest) { %>
+            <% if (locals.footerLatest && footerLatest.length) { %>
             <div class="footer__col footer__latest">
-                <p class="footer__heading">Latest post</p>
-                <a class="footer__latest-link" href="/post/<%= footerLatest.data.slug %>">
-                    <span class="footer__latest-title"><%- footerLatest.data.title %></span>
-                    <span class="footer__latest-date"><%= footerLatest.data.date %></span>
-                </a>
+                <p class="footer__heading">Latest posts</p>
+                <ul class="footer__latest-list">
+                    <% footerLatest.forEach(function (post) { %>
+                    <li>
+                        <a class="footer__latest-link" href="/post/<%= post.data.slug %>">
+                            <span class="footer__latest-title"><%- post.data.title %></span>
+                            <span class="footer__latest-date"><%= post.data.date %></span>
+                        </a>
+                    </li>
+                    <% }) %>
+                </ul>
             </div>
             <% } %>
             <nav class="footer__col" aria-label="Footer">
